@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucerine — Catálogo Digital</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-dark: #1a1a1a;
+      --accent-gold: #b89650;
+      --accent-gold-dark: #967736;
+      --bg: #ffffff;
+      --bg-page: #f5f4f0;
+      --surface: #ffffff;
+      --text: #1f1f1f;
+      --text-muted: #707070;
+      --border: #eae8e3;
+      --border-card: #eceae4;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --font-sans: 'Montserrat', sans-serif;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-script: 'Cormorant Garamond', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-viewport {
+      width: 100%;
+      max-width: 960px;
+      background: var(--bg);
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 85px;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    /* Barra Superior */
+    .mini-top-nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+    }
+
+    .mini-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .mini-logo-box {
+      width: 34px;
+      height: 34px;
+      background: var(--primary-dark);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-gold);
+    }
+
+    .mini-brand-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-icon-nav {
+      background: #fff;
+      border: 1px solid var(--border-card);
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn-icon-nav:hover {
+      color: var(--accent-gold-dark);
+      border-color: var(--accent-gold);
+    }
+
+    /* Sub-encabezado */
+    .bistro-subhead {
+      background: #ffffff;
+      padding: 12px 20px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bistro-tagline {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+    }
+
+    /* Categorías */
+    .sticky-categories {
+      position: sticky;
+      top: 61px;
+      background: #ffffff;
+      padding: 10px 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      z-index: 40;
+    }
+    .sticky-categories::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      background: #faf9f6;
+      border: 1px solid var(--border-card);
+      color: var(--text);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      transition: all 0.2s ease;
+    }
+    .cat-pill.active {
+      background: var(--primary-dark) !important;
+      color: var(--accent-gold) !important;
+      border-color: var(--primary-dark) !important;
+    }
+
+    /* Buscador */
+    .search-box-wrap {
+      padding: 14px 20px 4px;
+    }
+    .search-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      background: #faf9f6;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px 11px 40px;
+      font-size: 12.5px;
+      color: var(--text);
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .search-input::placeholder { color: #9c9a95; }
+    .search-input:focus { 
+      border-color: var(--accent-gold); 
+      background: #fff;
+    }
+
+    /* Catálogo y Encabezados */
+    .menu-sections {
+      padding: 4px 20px;
+    }
+
+    .section-header-wrap {
+      margin: 26px 0 14px;
+      scroll-margin-top: 125px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--accent-gold);
+      padding-bottom: 6px;
+    }
+
+    .section-title-stack {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .section-script-tag {
+      font-family: var(--font-script);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--accent-gold-dark);
+      margin-bottom: 2px;
+    }
+
+    .section-main-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-indicator-line {
+      color: var(--accent-gold);
+      font-size: 14px;
+      letter-spacing: 3px;
+      margin-bottom: 4px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Tarjetas de Producto */
+    .item-card-row {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-card);
+      padding: 12px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .item-card-row:hover {
+      border-color: var(--accent-gold);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    .item-card-row.is-exhausted {
+      opacity: 0.6;
+    }
+    .item-badge-soldout {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      background: #2b2b2b;
+      color: #ffffff;
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      z-index: 2;
+    }
+    .btn-quick-add.disabled {
+      background: #eae8e3 !important;
+      color: #a3a09a !important;
+      cursor: not-allowed !important;
+    }
+
+    .item-img-box {
+      width: 94px;
+      height: 94px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #f5f4f0;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .item-img-box img {
+      width: 94px;
+      height: 94px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .item-badge-disc {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: var(--primary-dark);
+      color: var(--accent-gold);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+      z-index: 2;
+    }
+
+    .item-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 94px;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      font-weight: 400;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .item-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 4px;
+    }
+
+    .item-price-col {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .item-old-price {
+      font-size: 10.5px;
+      color: #9e9e9e;
+      text-decoration: line-through;
+    }
+    .item-price {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 0.3px;
+    }
+
+    .btn-quick-add {
+      background: var(--accent-gold);
+      border: none;
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .btn-quick-add:not(.disabled):hover {
+      background: var(--accent-gold-dark);
+    }
+
+    /* Paginación */
+    .pagination-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 28px 20px 6px;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      background: #faf9f6;
+      border: 1px solid var(--border-card);
+      color: var(--primary-dark);
+      min-width: 36px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-dark);
+    }
+    .page-btn.active {
+      background: var(--primary-dark);
+      color: var(--accent-gold);
+      border-color: var(--primary-dark);
+    }
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .page-info {
+      width: 100%;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Pie de página */
+    .app-footer {
+      margin-top: 24px;
+      padding: 14px 20px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: #faf9f6;
+    }
+    .app-footer-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #6e6c67;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+    }
+    .app-footer-link strong {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .app-footer-link:hover strong {
+      color: var(--accent-gold-dark);
+    }
+
+    /* Barra inferior */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 960px;
+      background: #ffffff;
+      border-top: 1px solid var(--border-card);
+      padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 90;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .bottom-count {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .bottom-total {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 0.3px;
+    }
+
+    .btn-ver-orden {
+      background: var(--primary-dark);
+      color: var(--accent-gold);
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-ver-orden:hover { background: #333333; }
+
+    /* Modales */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+    }
+    .overlay.open { display: block; }
+
+    .modal-bottom, .cart-checkout-modal {
+      position: fixed;
+      bottom: -100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border-radius: 16px 16px 0 0;
+      z-index: 110;
+      transition: bottom 0.25s ease;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+    }
+    .modal-bottom.open, .cart-checkout-modal.open { bottom: 0; }
+
+    .modal-dish-img {
+      width: 100%;
+      height: 220px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      margin-bottom: 14px;
+    }
+
+    .modal-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      gap: 10px;
+    }
+    .modal-dish-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .modal-dish-price {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-gold-dark);
+      white-space: nowrap;
+    }
+    .modal-dish-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+      font-weight: 400;
+    }
+
+    .form-group-modal { margin-bottom: 14px; }
+    .form-label-modal {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .form-input-modal, .form-select-modal {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: var(--text);
+      outline: none;
+      background: #ffffff;
+    }
+    .form-input-modal:focus, .form-select-modal:focus { border-color: var(--accent-gold); }
+
+    .btn-add-modal {
+      background: var(--primary-dark);
+      color: var(--accent-gold);
+      border: none;
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .btn-add-modal:hover { background: #333333; }
+    .btn-add-modal:disabled {
+      background: #d6d4ce !important;
+      color: #8c8a85 !important;
+      cursor: not-allowed;
+    }
+
+    .cart-checkout-header {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--accent-gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-checkout-body { padding-top: 14px; }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-qty {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: 4px;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .btn-qty:hover { border-color: var(--accent-gold); color: var(--accent-gold-dark); }
+
+    .btn-checkout-action {
+      background: var(--primary-dark);
+      color: var(--accent-gold);
+      border: none;
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-checkout-action:hover { background: #333333; }
+
+    .btn-checkout-back {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      width: 100%;
+      text-align: center;
+      padding: 6px;
+    }
+    .btn-checkout-back:hover { color: var(--primary-dark); }
+
+    .coupon-flex {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-apply-coupon {
+      background: #faf9f6;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-sm);
+      padding: 0 16px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      color: var(--accent-gold-dark);
+    }
+    .btn-apply-coupon:hover { background: var(--border); }
+  </style>
+</head>
+<body>
+
+  <div class="app-viewport">
+    
+    <!-- Barra Superior -->
+    <header class="mini-top-nav">
+      <a href="#" class="mini-brand" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">
+        <div class="mini-logo-box">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h12l4 6-10 13L2 9Z"/>
+            <path d="M11 3 8 9l4 13 4-13-3-6"/>
+            <path d="M2 9h20"/>
+          </svg>
+        </div>
+        <div class="mini-brand-title">Lucerine</div>
+      </a>
+      
+      <div class="nav-actions">
+        <a href="https://wa.me/56981595403" class="btn-icon-nav" target="_blank" rel="noopener" title="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </a>
+        <a href="tel:+56981595403" class="btn-icon-nav" title="Llamar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        </a>
+        <button class="btn-icon-nav" onclick="compartirCatalogo()" title="Compartir">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sub-encabezado -->
+    <section class="bistro-subhead">
+      <div class="bistro-tagline">Plata 925 · Oro 18K · Piezas exclusivas</div>
+    </section>
+
+    <!-- Barra de Categorías -->
+    <nav class="sticky-categories" id="categories-bar"></nav>
+
+    <!-- Buscador -->
+    <div class="search-box-wrap">
+      <div class="search-input-wrapper">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Buscar anillos, collares, plata, oro..." oninput="filtrarPorTexto(this.value)">
+      </div>
+    </div>
+
+    <!-- Catálogo por Secciones -->
+    <main class="menu-sections" id="menu-container">
+      <p style="text-align: center; color: var(--text-muted); padding: 40px 0; font-size: 13px;">Cargando colección...</p>
+    </main>
+
+    <!-- Paginación -->
+    <div class="pagination-wrap" id="pagination-bar"></div>
+
+    <!-- Pie de página -->
+    <footer class="app-footer">
+      <a href="https://baselarc.cl/" target="_blank" rel="noopener" class="app-footer-link">
+        <span>Creado por</span>
+        <strong>Baselarc.cl</strong>
+      </a>
+    </footer>
+
+    <!-- Barra Flotante de Bolsa Activa -->
+    <div class="bottom-bar" id="bottom-bar" style="display: none;">
+      <div>
+        <span class="bottom-count" id="bottom-count">0 piezas</span>
+        <div class="bottom-total" id="bottom-total">$0 CLP</div>
+      </div>
+      <button class="btn-ver-orden" onclick="abrirCheckout()">Ver bolsa</button>
+    </div>
+
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay" onclick="cerrarModales()"></div>
+
+  <!-- Modal Detalle Joya -->
+  <div class="modal-bottom" id="dish-modal">
+    <img id="modal-dish-img" src="" class="modal-dish-img" alt="Joya">
+    <div class="modal-title-row">
+      <h3 class="modal-dish-title" id="modal-dish-title"></h3>
+      <span class="modal-dish-price" id="modal-dish-price"></span>
+    </div>
+    <p class="modal-dish-desc" id="modal-dish-desc"></p>
+
+    <div class="form-group-modal" id="modal-variant-wrap" style="display: none;">
+      <label class="form-label-modal">Talla, largo o acabado</label>
+      <select id="modal-variant-select" class="form-select-modal"></select>
+    </div>
+
+    <div class="form-group-modal">
+      <label class="form-label-modal">Grabado o nota especial</label>
+      <input type="text" id="modal-dish-notes" class="form-input-modal" placeholder="Ej: Iniciales para grabado, empaque de regalo...">
+    </div>
+
+    <button class="btn-add-modal" id="modal-dish-btn">Añadir a la bolsa</button>
+  </div>
+
+  <!-- Modal Checkout -->
+  <div class="cart-checkout-modal" id="checkout-modal">
+    <div class="cart-checkout-header">
+      <h3 id="checkout-title" style="font-family: var(--font-display); font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--primary-dark);">Tu Bolsa</h3>
+      <button onclick="cerrarModales()" style="border:none; background:none; font-size: 18px; cursor:pointer; color: var(--text-muted);">✕</button>
+    </div>
+    
+    <div class="cart-checkout-body">
+
+      <!-- PASO 1: Lista de Piezas -->
+      <div id="checkout-step-products">
+        <div id="checkout-items-list"></div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 14px; font-size: 15px; font-weight: 700; border-top: 1px solid var(--border); padding-top: 12px;">
+          <span>Subtotal:</span>
+          <span id="step1-subtotal-val" style="color: var(--primary-dark); font-family: var(--font-display); font-size: 20px;">$0</span>
+        </div>
+
+        <button class="btn-checkout-action" onclick="irAlPasoDatos()">
+          Continuar con la compra ➔
+        </button>
+      </div>
+
+      <!-- PASO 2: Datos de Entrega, Cupones y Pago -->
+      <div id="checkout-step-details" style="display: none;">
+        <div class="form-group-modal">
+          <label class="form-label-modal">Modalidad de entrega</label>
+          <select id="order-mode" class="form-select-modal" onchange="toggleModoEntrega(this.value)">
+            <option value="retiro" selected>Retiro en punto de entrega</option>
+            <option value="delivery">Despacho a domicilio</option>
+          </select>
+        </div>
+
+        <div class="form-group-modal">
+          <label class="form-label-modal">Tu Nombre</label>
+          <input type="text" id="order-name" class="form-input-modal" placeholder="Nombre completo">
+        </div>
+
+        <div id="group-delivery" style="display: none;">
+          <div class="form-group-modal">
+            <label class="form-label-modal">Zona / Región de Despacho</label>
+            <select id="order-region" class="form-select-modal" onchange="actualizarCostoEnvio()">
+              <option value="">Selecciona tu zona...</option>
+            </select>
+          </div>
+          <div class="form-group-modal">
+            <label class="form-label-modal">Dirección Completa</label>
+            <input type="text" id="order-address" class="form-input-modal" placeholder="Calle, número, depto, comuna">
+          </div>
+        </div>
+
+        <!-- Código de Descuento -->
+        <div class="form-group-modal">
+          <label class="form-label-modal">Código de Descuento</label>
+          <div class="coupon-flex">
+            <input type="text" id="order-coupon-input" class="form-input-modal" placeholder="Ej: PROMOINSTAGRAM" style="text-transform: uppercase;">
+            <button type="button" class="btn-apply-coupon" onclick="aplicarCupon()">Aplicar</button>
+          </div>
+          <span id="coupon-feedback" style="font-size: 11px; font-weight: 600; margin-top: 4px; display: block;"></span>
+        </div>
+
+        <div class="form-group-modal">
+          <label class="form-label-modal">Forma de Pago</label>
+          <select id="order-payment" class="form-select-modal">
+            <option value="Transferencia">Transferencia bancaria</option>
+            <option value="Efectivo">Efectivo</option>
+          </select>
+        </div>
+
+        <!-- Totales -->
+        <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 14px; border-top: 1px solid var(--border); padding-top: 10px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom: 4px;">
+            <span>Subtotal:</span>
+            <span id="checkout-subtotal-val">$0</span>
+          </div>
+          <div id="row-descuento" style="display:none; justify-content:space-between; margin-bottom: 4px; color: var(--accent-gold-dark); font-weight: 700;">
+            <span id="label-descuento">Descuento:</span>
+            <span id="checkout-descuento-val">-$0</span>
+          </div>
+          <div id="row-envio" style="display:none; justify-content:space-between; margin-bottom: 4px;">
+            <span>Envío:</span>
+            <span id="checkout-envio-val">$0</span>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 16px; font-weight: 800;">
+          <span>Total a Pagar:</span>
+          <span id="checkout-total-val" style="color: var(--primary-dark); font-family: var(--font-display); font-size: 22px;">$0</span>
+        </div>
+
+        <button class="btn-checkout-action" onclick="enviarPedidoWhatsApp()">
+          Finalizar pedido por WhatsApp
+        </button>
+
+        <button type="button" class="btn-checkout-back" onclick="volverAlPasoProductos()">
+          ← Volver a modificar mi bolsa
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzdYH9jSYIl87PB4noGZfb_3E_SSYNCD7NpRfDD5rqaD8wZhc1KfS8LRrB_d2acI3fQ/exec";
+    const WHATSAPP_PHONE = "56981595403";
+    const ITEMS_POR_PAGINA = 10;
+    const FALLBACK_IMG = "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400";
+
+    let productos = [];
+    let envios = [];
+    let cupones = [];
+    let carrito = {};
+    let joyaSeleccionada = null;
+    let cuponAplicado = null;
+    let costoEnvioSeleccionado = 0;
+    let envioPorPagar = false;
+
+    let categoriaActiva = "Todas";
+    let textoBusqueda = "";
+    let paginaActual = 1;
+
+    function esEnvioPorPagar(item) {
+      if (!item) return false;
+      const rawPrecio = String(item.precio ?? "").toLowerCase();
+      return item.porPagar === true || rawPrecio.includes("pagar");
+    }
+
+    function obtenerPorcentajeCupon(c) {
+      if (!c) return 0;
+      const raw = c.porcentaje || c.descuento || c["descuento (%)"] || c["porcentaje (%)"] || c["%"] || Object.values(c)[1] || 0;
+      const num = parseFloat(String(raw).replace(/[^0-9.]/g, "")) || 0;
+      return (num > 0 && num < 1) ? Math.round(num * 100) : num;
+    }
+
+    function estaAgotado(prod) {
+      if (prod.agotado === true) return true;
+      const st = parseInt(prod.stock, 10);
+      return !isNaN(st) && st <= 0;
+    }
+
+    window.recibirDatosMenu = function(data) {
+      if (!data) return;
+
+      productos = Array.isArray(data.productos) ? data.productos : [];
+      envios = Array.isArray(data.envios) ? data.envios : [];
+      cupones = Array.isArray(data.cupones) ? data.cupones : [];
+
+      const selectEnvios = document.getElementById("order-region");
+      if (selectEnvios) {
+        selectEnvios.innerHTML = `<option value="">Selecciona tu zona...</option>` +
+          envios.map((e, idx) => {
+            const reg = e.region || e.zona || Object.values(e)[0] || "Zona";
+            const esPP = esEnvioPorPagar(e);
+            const prec = parseInt(String(e.precio ?? "").replace(/[^0-9]/g, ""), 10) || 0;
+            const labelPrecio = esPP ? "Por pagar" : `+$${prec.toLocaleString('es-CL')}`;
+            return `<option value="${idx}">${reg} (${labelPrecio})</option>`;
+          }).join('');
+      }
+
+      renderCategorias();
+      renderMenu();
+    };
+
+    function inicializarCatalogo() {
+      const oldScript = document.getElementById("gas-jsonp");
+      if (oldScript) oldScript.remove();
+
+      const script = document.createElement("script");
+      script.id = "gas-jsonp";
+      script.src = `${API_URL}?callback=recibirDatosMenu&v=${Date.now()}`;
+      script.onerror = () => {
+        document.getElementById("menu-container").innerHTML =
+          "<p style='text-align:center; padding:40px 0; font-size:13px; color:var(--text-muted);'>No se pudieron cargar los datos desde Google Sheets. Revisa la URL de Apps Script.</p>";
+      };
+      document.body.appendChild(script);
+    }
+
+    function renderCategorias() {
+      const categorias = ["Todas", ...new Set(productos.map(p => p.categoria))];
+      const bar = document.getElementById("categories-bar");
+      
+      bar.innerHTML = categorias.map(c => `
+        <button class="cat-pill ${c === categoriaActiva ? 'active' : ''}" data-category="${c}" onclick="seleccionarCategoria('${c}')">
+          ${c}
+        </button>
+      `).join('');
+    }
+
+    function seleccionarCategoria(cat) {
+      categoriaActiva = cat;
+      paginaActual = 1;
+      document.querySelectorAll(".cat-pill").forEach(p => {
+        p.classList.toggle("active", p.getAttribute("data-category") === cat);
+      });
+      renderMenu();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function filtrarPorTexto(valor) {
+      textoBusqueda = valor.trim().toLowerCase();
+      paginaActual = 1;
+      renderMenu();
+    }
+
+    function cambiarPagina(numPagina) {
+      paginaActual = numPagina;
+      renderMenu();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPaginacion(totalItems, totalPaginas) {
+      const pagBar = document.getElementById("pagination-bar");
+      if (totalPaginas <= 1) {
+        pagBar.innerHTML = "";
+        return;
+      }
+
+      const inicio = (paginaActual - 1) * ITEMS_POR_PAGINA + 1;
+      const fin = Math.min(paginaActual * ITEMS_POR_PAGINA, totalItems);
+
+      let html = `<button class="page-btn" ${paginaActual === 1 ? "disabled" : ""} onclick="cambiarPagina(${paginaActual - 1})">← Anterior</button>`;
+
+      for (let i = 1; i <= totalPaginas; i++) {
+        html += `<button class="page-btn ${i === paginaActual ? "active" : ""}" onclick="cambiarPagina(${i})">${i}</button>`;
+      }
+
+      html += `<button class="page-btn" ${paginaActual === totalPaginas ? "disabled" : ""} onclick="cambiarPagina(${paginaActual + 1})">Siguiente →</button>`;
+      html += `<div class="page-info">Mostrando ${inicio}–${fin} de ${totalItems} piezas</div>`;
+
+      pagBar.innerHTML = html;
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("menu-container");
+
+      let filtrados = productos.filter(p => {
+        const coincideCat = (categoriaActiva === "Todas") || (p.categoria === categoriaActiva);
+        const coincideTexto = !textoBusqueda ||
+          p.nombre.toLowerCase().includes(textoBusqueda) ||
+          (p.descripcion && p.descripcion.toLowerCase().includes(textoBusqueda));
+        return coincideCat && coincideTexto;
+      });
+
+      const totalItems = filtrados.length;
+      const totalPaginas = Math.max(1, Math.ceil(totalItems / ITEMS_POR_PAGINA));
+      if (paginaActual > totalPaginas) paginaActual = totalPaginas;
+
+      const inicioIdx = (paginaActual - 1) * ITEMS_POR_PAGINA;
+      const itemsPagina = filtrados.slice(inicioIdx, inicioIdx + ITEMS_POR_PAGINA);
+
+      if (itemsPagina.length === 0) {
+        container.innerHTML = `<p style="text-align:center; padding:30px; font-size:13px; color:var(--text-muted);">No se encontraron piezas para esta búsqueda.</p>`;
+        renderPaginacion(0, 0);
+        return;
+      }
+
+      const categoriasEnPagina = [...new Set(itemsPagina.map(p => p.categoria))];
+      let html = "";
+
+      categoriasEnPagina.forEach(cat => {
+        const prods = itemsPagina.filter(p => p.categoria === cat);
+
+        html += `
+          <div class="menu-section-block" data-section-name="${cat}">
+            <div class="section-header-wrap">
+              <div class="section-title-stack">
+                <span class="section-script-tag">Colección</span>
+                <h2 class="section-main-title">${cat}</h2>
+              </div>
+              <div class="section-indicator-line">✦</div>
+            </div>
+            <div class="products-grid">
+        `;
+
+        prods.forEach(prod => {
+          const agotado = estaAgotado(prod);
+
+          html += `
+            <div class="item-card-row ${agotado ? 'is-exhausted' : ''}" onclick="abrirModalJoya('${prod.id}')">
+              <div class="item-img-box">
+                <img 
+                  src="${prod.img || FALLBACK_IMG}" 
+                  alt="${prod.nombre}" 
+                  decoding="async" 
+                  width="94" 
+                  height="94"
+                >
+                ${agotado ? `<span class="item-badge-soldout">Agotado</span>` : ''}
+                ${!agotado && prod.descuento > 0 ? `<span class="item-badge-disc">-${prod.descuento}%</span>` : ''}
+              </div>
+              <div class="item-content">
+                <div>
+                  <div class="item-title">${prod.nombre}</div>
+                  <div class="item-desc">${prod.descripcion || 'Pieza elaborada con materiales de alta calidad.'}</div>
+                </div>
+                <div class="item-bottom-row">
+                  <div class="item-price-col">
+                    ${prod.descuento > 0 ? `<span class="item-old-price">$${Number(prod.precioOriginal).toLocaleString('es-CL')}</span>` : ''}
+                    <span class="item-price">$${Number(prod.precio).toLocaleString('es-CL')}</span>
+                  </div>
+                  <button class="btn-quick-add ${agotado ? 'disabled' : ''}" 
+                          onclick="event.stopPropagation(); ${agotado ? '' : `accionRapidaAgregar('${prod.id}')`}" 
+                          title="${agotado ? 'Pieza agotada' : 'Añadir a la bolsa'}">
+                    ${agotado ? `
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                      </svg>
+                    ` : `
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                      </svg>
+                    `}
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      renderPaginacion(totalItems, totalPaginas);
+    }
+
+    function accionRapidaAgregar(id) {
+      const prod = productos.find(p => p.id === id);
+      if (!prod || estaAgotado(prod)) return;
+
+      if (prod.variantes && prod.variantes.length > 0) {
+        abrirModalJoya(id);
+      } else {
+        agregarAlCarrito(prod, "", "");
+      }
+    }
+
+    function abrirModalJoya(id) {
+      joyaSeleccionada = productos.find(p => p.id === id);
+      if (!joyaSeleccionada) return;
+
+      const agotado = estaAgotado(joyaSeleccionada);
+
+      document.getElementById("modal-dish-img").src = joyaSeleccionada.img || FALLBACK_IMG;
+      document.getElementById("modal-dish-title").innerText = joyaSeleccionada.nombre;
+      document.getElementById("modal-dish-price").innerText = `$${Number(joyaSeleccionada.precio).toLocaleString('es-CL')} CLP`;
+      document.getElementById("modal-dish-desc").innerText = joyaSeleccionada.descripcion || '';
+
+      const varWrap = document.getElementById("modal-variant-wrap");
+      const varSelect = document.getElementById("modal-variant-select");
+      if (joyaSeleccionada.variantes && joyaSeleccionada.variantes.length > 0) {
+        varWrap.style.display = "block";
+        varSelect.innerHTML = joyaSeleccionada.variantes.map(v => `<option value="${v}">${v}</option>`).join('');
+      } else {
+        varWrap.style.display = "none";
+      }
+
+      document.getElementById("modal-dish-notes").value = "";
+      
+      const btnAdd = document.getElementById("modal-dish-btn");
+      if (agotado) {
+        btnAdd.disabled = true;
+        btnAdd.innerText = "Pieza temporalmente agotada";
+      } else {
+        btnAdd.disabled = false;
+        btnAdd.innerText = "Añadir a la bolsa";
+        btnAdd.onclick = () => {
+          const variante = varWrap.style.display === "block" ? varSelect.value : "";
+          const notas = document.getElementById("modal-dish-notes").value.trim();
+          agregarAlCarrito(joyaSeleccionada, variante, notas);
+          cerrarModales();
+        };
+      }
+
+      document.getElementById("dish-modal").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+
+    function agregarAlCarrito(prod, variante, notas) {
+      if (estaAgotado(prod)) return;
+
+      const key = `${prod.id}_${variante}_${notas}`;
+      if (!carrito[key]) {
+        carrito[key] = {
+          id: prod.id,
+          nombre: prod.nombre,
+          precio: Number(prod.precio),
+          variante: variante,
+          notas: notas,
+          cant: 1
+        };
+      } else {
+        carrito[key].cant++;
+      }
+      actualizarTotales();
+    }
+
+    function actualizarTotales() {
+      const keys = Object.keys(carrito);
+      let subtotal = 0;
+      let cantidad = 0;
+
+      keys.forEach(k => {
+        subtotal += Number(carrito[k].precio || 0) * Number(carrito[k].cant || 0);
+        cantidad += Number(carrito[k].cant || 0);
+      });
+
+      let descuento = 0;
+      let porcCupon = 0;
+
+      if (cuponAplicado) {
+        porcCupon = obtenerPorcentajeCupon(cuponAplicado);
+        if (porcCupon > 0) {
+          descuento = Math.round(subtotal * (porcCupon / 100));
+        }
+      }
+
+      const totalFinal = Math.max(0, subtotal - descuento + (Number(costoEnvioSeleccionado) || 0));
+
+      const bar = document.getElementById("bottom-bar");
+      if (cantidad > 0) {
+        bar.style.display = "flex";
+        document.getElementById("bottom-count").innerText = `${cantidad} ${cantidad === 1 ? 'pieza' : 'piezas'}`;
+        document.getElementById("bottom-total").innerText = `$${totalFinal.toLocaleString('es-CL')} CLP`;
+      } else {
+        bar.style.display = "none";
+      }
+
+      document.getElementById("step1-subtotal-val").innerText = `$${subtotal.toLocaleString('es-CL')} CLP`;
+      document.getElementById("checkout-subtotal-val").innerText = `$${subtotal.toLocaleString('es-CL')} CLP`;
+      
+      const rowDesc = document.getElementById("row-descuento");
+      if (descuento > 0) {
+        rowDesc.style.display = "flex";
+        const cod = cuponAplicado.codigo || cuponAplicado["código"] || Object.values(cuponAplicado)[0] || "";
+        document.getElementById("label-descuento").innerText = `Descuento (${cod} -${porcCupon}%):`;
+        document.getElementById("checkout-descuento-val").innerText = `-$${descuento.toLocaleString('es-CL')}`;
+      } else {
+        rowDesc.style.display = "none";
+      }
+
+      const rowEnvio = document.getElementById("row-envio");
+      const modo = document.getElementById("order-mode").value;
+      const regIdx = document.getElementById("order-region").value;
+
+      if (modo === "delivery" && regIdx !== "") {
+        rowEnvio.style.display = "flex";
+        document.getElementById("checkout-envio-val").innerText = envioPorPagar
+          ? "Por pagar"
+          : `+$${Number(costoEnvioSeleccionado).toLocaleString('es-CL')}`;
+      } else {
+        rowEnvio.style.display = "none";
+      }
+
+      document.getElementById("checkout-total-val").innerText = `$${totalFinal.toLocaleString('es-CL')} CLP`;
+    }
+
+    function abrirCheckout() {
+      cerrarModales();
+      volverAlPasoProductos();
+      renderListaProductosCheckout();
+      actualizarTotales();
+
+      document.getElementById("checkout-modal").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+
+    function renderListaProductosCheckout() {
+      const list = document.getElementById("checkout-items-list");
+      let html = "";
+
+      Object.keys(carrito).forEach(k => {
+        const it = carrito[k];
+        const sub = it.precio * it.cant;
+        html += `
+          <div class="cart-item-row">
+            <div>
+              <strong style="font-size:13.5px; font-weight:700; color:var(--primary-dark);">${it.nombre}</strong>
+              ${it.variante ? `<div style="font-size:11.5px; color:var(--accent-gold-dark); font-weight: 600;">${it.variante}</div>` : ''}
+              ${it.notas ? `<div style="font-size:11px; color:var(--text-muted); font-style:italic;">"${it.notas}"</div>` : ''}
+              <div style="font-size:11.5px; margin-top:3px; color:var(--text-muted);">${it.cant} × $${it.precio.toLocaleString('es-CL')}</div>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-family:var(--font-display); font-weight:700; font-size:17px; color:var(--primary-dark);">$${sub.toLocaleString('es-CL')}</span>
+              <div style="margin-top:4px; display:flex; gap:4px; justify-content:flex-end;">
+                <button class="btn-qty" onclick="modificarCantidadItem('${k}', -1)">–</button>
+                <button class="btn-qty" onclick="modificarCantidadItem('${k}', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      list.innerHTML = html;
+    }
+
+    function irAlPasoDatos() {
+      if (Object.keys(carrito).length === 0) return;
+      document.getElementById("checkout-title").innerText = "Datos de Entrega";
+      document.getElementById("checkout-step-products").style.display = "none";
+      document.getElementById("checkout-step-details").style.display = "block";
+      actualizarTotales();
+    }
+
+    function volverAlPasoProductos() {
+      document.getElementById("checkout-title").innerText = "Tu Bolsa";
+      document.getElementById("checkout-step-products").style.display = "block";
+      document.getElementById("checkout-step-details").style.display = "none";
+    }
+
+    function modificarCantidadItem(key, delta) {
+      if (carrito[key]) {
+        carrito[key].cant += delta;
+        if (carrito[key].cant <= 0) delete carrito[key];
+        renderListaProductosCheckout();
+        actualizarTotales();
+
+        if (Object.keys(carrito).length === 0) {
+          cerrarModales();
+        }
+      }
+    }
+
+    function toggleModoEntrega(modo) {
+      document.getElementById("group-delivery").style.display = (modo === "delivery") ? "block" : "none";
+      
+      if (modo !== "delivery") {
+        costoEnvioSeleccionado = 0;
+        envioPorPagar = false;
+      } else {
+        actualizarCostoEnvio();
+      }
+      actualizarTotales();
+    }
+
+    function actualizarCostoEnvio() {
+      const idx = document.getElementById("order-region").value;
+      if (idx !== "" && envios[idx]) {
+        const item = envios[idx];
+        envioPorPagar = esEnvioPorPagar(item);
+        costoEnvioSeleccionado = envioPorPagar ? 0 : (parseInt(String(item.precio ?? "").replace(/[^0-9]/g, ""), 10) || 0);
+      } else {
+        envioPorPagar = false;
+        costoEnvioSeleccionado = 0;
+      }
+      actualizarTotales();
+    }
+
+    function aplicarCupon() {
+      const input = document.getElementById("order-coupon-input");
+      const val = input.value.trim().toUpperCase();
+      const fb = document.getElementById("coupon-feedback");
+
+      if (!val) {
+        cuponAplicado = null;
+        fb.innerText = "";
+        actualizarTotales();
+        return;
+      }
+
+      const match = cupones.find(c => {
+        const cod = c.codigo || c["código"] || Object.values(c)[0] || "";
+        const act = c.activo || Object.values(c)[2] || "";
+        return String(cod).toUpperCase() === val && (act === true || String(act).toLowerCase() === "si");
+      });
+
+      if (match) {
+        cuponAplicado = match;
+        const porc = obtenerPorcentajeCupon(match);
+        fb.style.color = "#2e5c3b";
+        fb.innerText = `¡Código válido! -${porc}% aplicado.`;
+      } else {
+        cuponAplicado = null;
+        fb.style.color = "#b03a2e";
+        fb.innerText = "Código no válido o inactivo.";
+      }
+      actualizarTotales();
+    }
+
+    function enviarPedidoWhatsApp() {
+      const modo = document.getElementById("order-mode").value;
+      const nombre = document.getElementById("order-name").value.trim();
+      const regionIdx = document.getElementById("order-region").value;
+      const direccion = document.getElementById("order-address").value.trim();
+      const pago = document.getElementById("order-payment").value;
+
+      if (!nombre) {
+        alert("Por favor ingresa tu nombre.");
+        return;
+      }
+      if (modo === "delivery" && (!regionIdx || !direccion)) {
+        alert("Por favor selecciona tu zona e indica la dirección de despacho.");
+        return;
+      }
+
+      let modoTxt = "Retiro en punto de entrega";
+      if (modo === "delivery") {
+        const reg = envios[regionIdx].region || envios[regionIdx].zona || Object.values(envios[regionIdx])[0] || "";
+        modoTxt = `Despacho a domicilio — ${reg} (${direccion})`;
+      }
+
+      let msg = `*Nuevo Pedido — Lucerine*\n`;
+      msg += `Cliente: ${nombre}\n`;
+      msg += `Modalidad: ${modoTxt}\n\n`;
+      msg += `Piezas seleccionadas:\n`;
+
+      let subtotal = 0;
+      Object.keys(carrito).forEach(k => {
+        const it = carrito[k];
+        const sub = it.precio * it.cant;
+        subtotal += sub;
+        msg += `• ${it.cant}x ${it.nombre} ${it.variante ? `[${it.variante}]` : ''} ($${sub.toLocaleString('es-CL')})\n`;
+        if (it.notas) msg += `    Nota/Grabado: ${it.notas}\n`;
+      });
+
+      let desc = 0;
+      if (cuponAplicado) {
+        const porc = obtenerPorcentajeCupon(cuponAplicado);
+        const cod = cuponAplicado.codigo || cuponAplicado["código"] || Object.values(cuponAplicado)[0] || "";
+        desc = Math.round(subtotal * (porc / 100));
+        msg += `\nCódigo aplicado: ${cod} (-${porc}%: -$${desc.toLocaleString('es-CL')})\n`;
+      }
+
+      if (modo === "delivery") {
+        if (envioPorPagar) {
+          msg += `Costo de despacho: Por pagar\n`;
+        } else {
+          msg += `Costo de despacho: +$${costoEnvioSeleccionado.toLocaleString('es-CL')}\n`;
+        }
+      }
+
+      const totalFinal = Math.max(0, subtotal - desc + (modo === "delivery" ? costoEnvioSeleccionado : 0));
+      msg += `\n*Total a Pagar:* $${totalFinal.toLocaleString('es-CL')} CLP${(modo === "delivery" && envioPorPagar) ? " (+ envío por pagar)" : ""}\n`;
+      msg += `Medio de pago: ${pago}\n\n`;
+      msg += `Solicito confirmación de stock y datos para concretar la compra. ¡Muchas gracias!`;
+
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function cerrarModales() {
+      document.getElementById("dish-modal").classList.remove("open");
+      document.getElementById("checkout-modal").classList.remove("open");
+      document.getElementById("overlay").classList.remove("open");
+    }
+
+    function compartirCatalogo() {
+      if (navigator.share) {
+        navigator.share({ title: 'Lucerine — Catálogo Digital', url: window.location.href });
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert("Enlace copiado al portapapeles.");
+      }
+    }
+
+    inicializarCatalogo();
+  </script>
+
+</body>
+</html>
